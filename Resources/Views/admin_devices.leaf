@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#(title)</title>
+  <link href="/bootstrap-5.2.3-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div class="app-shell">
+    #adminNavigation(isDashboardActive, isDevicesActive, isTelemetryActive, isAlertsActive, csrfToken)
+
+    <main class="admin-page">
+      #if(hasGeneratedCredential):
+        <div class="notice-panel" role="alert">
+          <h2 class="notice-title">Development device credential generated</h2>
+          <p class="notice-copy">Store this value now. The backend keeps only the hashed credential.</p>
+          <code class="credential-code">#(generatedCredential)</code>
+        </div>
+      #endif
+
+      <section class="page-header" aria-label="Device page overview">
+        <div>
+          <p class="eyebrow">Device configuration</p>
+          <h1 class="page-title">Connected devices</h1>
+        </div>
+        <aside class="status-panel" aria-label="Device summary">
+          <div class="status-row">
+            <span class="status-label">Configured devices</span>
+            <span class="status-pill stable">#(deviceCount)</span>
+          </div>
+          <div class="status-meta">Credentials are generated once and stored hashed.</div>
+        </aside>
+      </section>
+
+      <section class="device-ops-grid" aria-label="Device operations">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Add or rotate device</h2>
+              <p class="panel-subtitle">Use the same hardware identifier to rotate an existing credential.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form class="compact-form device-config-form" method="post" action="/admin/devices" autocomplete="off">
+              <input type="hidden" name="csrfToken" value="#(csrfToken)">
+
+              <div>
+                <label class="form-label" for="name">Device name</label>
+                <input class="form-control" id="name" name="name" placeholder="Greenhouse controller" autocomplete="off">
+              </div>
+
+              <div>
+                <label class="form-label" for="hardwareIdentifier">Hardware identifier</label>
+                <input class="form-control" id="hardwareIdentifier" name="hardwareIdentifier" placeholder="pi-main-001" autocomplete="off">
+              </div>
+
+              <div>
+                <label class="form-label" for="locationLabel">Location</label>
+                <input class="form-control" id="locationLabel" name="locationLabel" placeholder="Reservoir A" autocomplete="off">
+              </div>
+
+              <button class="primary-action" type="submit">Generate credential</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Recent telemetry</h2>
+              <p class="panel-subtitle">Latest readings available for local debug.</p>
+            </div>
+          </div>
+          <div class="side-panel-body">
+            <ul class="operator-list telemetry-list">
+              #for(reading in readings):
+                <li><span>#(reading.metricKind)</span><strong>#(reading.value)</strong></li>
+              #endfor
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <section class="devices-grid">
+        <section class="panel device-inventory-panel" aria-label="Configured devices">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Device inventory</h2>
+              <p class="panel-subtitle">Wide management view for configured controllers.</p>
+            </div>
+          </div>
+          <div class="panel-body device-list">
+            #for(device in devices):
+              <article class="entity-card">
+                <div class="entity-card-header">
+                  <div>
+                    <h3 class="entity-name">#(device.name)</h3>
+                    <div class="entity-meta">#(device.hardwareIdentifier)</div>
+                  </div>
+                  #if(device.isActive):
+                    <span class="entity-badge">Active</span>
+                  #else:
+                    <span class="entity-badge">Inactive</span>
+                  #endif
+                </div>
+
+                <div class="entity-details">
+                  <div class="detail-block">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">#(device.locationLabel)</div>
+                  </div>
+                  <div class="detail-block">
+                    <div class="detail-label">Credential prefix</div>
+                    <div class="detail-value">#(device.credentialPrefix)</div>
+                  </div>
+                  <div class="detail-block">
+                    <div class="detail-label">Created</div>
+                    <div class="detail-value">#(device.createdAt)</div>
+                  </div>
+                </div>
+              </article>
+            #endfor
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

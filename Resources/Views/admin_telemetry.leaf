@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#(title)</title>
+  <link href="/bootstrap-5.2.3-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div class="app-shell">
+    #adminNavigation(isDashboardActive, isDevicesActive, isTelemetryActive, isAlertsActive, csrfToken)
+
+    <main class="admin-page">
+      <section class="page-header" aria-label="Telemetry overview">
+        <div>
+          <p class="eyebrow">Telemetry</p>
+          <h1 class="page-title">Readings history</h1>
+        </div>
+        <aside class="status-panel" aria-label="Telemetry summary">
+          <div class="status-row">
+            <span class="status-label">Readings</span>
+            <span class="status-pill stable">#(readingCount)</span>
+          </div>
+          <div class="status-meta">Showing the last #(selectedRangeLabel).</div>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Telemetry log</h2>
+            <p class="panel-subtitle">Latest device readings available to admin operators.</p>
+          </div>
+          <div class="range-control" aria-label="Telemetry range">
+            #if(is24hRangeActive):
+              <a class="range-option active" href="/admin/telemetry?range=24h">24h</a>
+            #else:
+              <a class="range-option" href="/admin/telemetry?range=24h">24h</a>
+            #endif
+            #if(is7dRangeActive):
+              <a class="range-option active" href="/admin/telemetry?range=7d">7d</a>
+            #else:
+              <a class="range-option" href="/admin/telemetry?range=7d">7d</a>
+            #endif
+            #if(is30dRangeActive):
+              <a class="range-option active" href="/admin/telemetry?range=30d">30d</a>
+            #else:
+              <a class="range-option" href="/admin/telemetry?range=30d">30d</a>
+            #endif
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="telemetry-table" role="table" aria-label="Telemetry readings">
+            <div class="telemetry-row telemetry-row-head" role="row">
+              <span>Metric</span>
+              <span>Value</span>
+              <span>Device</span>
+              <span>Recorded</span>
+            </div>
+            #for(reading in readings):
+              <div class="telemetry-row" role="row">
+                <span>#(reading.metricKind)</span>
+                <strong>#(reading.value)</strong>
+                <span>#(reading.deviceName)</span>
+                <span>#(reading.recordedAt)</span>
+              </div>
+            #endfor
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

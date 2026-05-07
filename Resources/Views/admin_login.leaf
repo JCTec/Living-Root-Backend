@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#(title)</title>
+  <link href="/bootstrap-5.2.3-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <main class="login-shell">
+    <section class="login-panel" aria-label="Admin login">
+      <div class="brand-lockup login-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-title d-block">Living Root</span>
+          <span class="brand-subtitle d-block">Admin console</span>
+        </span>
+      </div>
+
+      <div>
+        <p class="eyebrow">Protected admin</p>
+        <h1 class="login-title">Sign in</h1>
+      </div>
+
+      #if(hasError):
+        <div class="notice-panel login-error" role="alert">#(errorMessage)</div>
+      #endif
+
+      <form class="compact-form" method="post" action="/admin/login" autocomplete="off">
+        <input type="hidden" name="csrfToken" value="#(csrfToken)">
+
+        <div>
+          <label class="form-label" for="username">Username</label>
+          <input class="form-control" id="username" name="username" autocomplete="username" required>
+        </div>
+
+        <div>
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <button class="primary-action" type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

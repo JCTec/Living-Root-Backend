@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# Xcode / editors
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+.vscode/
+.idea/
+
+# Vapor / local environment
+.env
+.env.*
+!.env.example
+Public/uploads/
+
+# Local databases and generated runtime state
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Logs and QA artifacts
+*.log
+Logs/*.png
+Logs/*.jpg
+Logs/*.jpeg
+Logs/*.webp
+qa-artifacts/
+
+# Build and dependency archives
+*.zip
+*.tar
+*.tar.gz
+
+# Docker/local volumes
+.docker/
+docker-data/

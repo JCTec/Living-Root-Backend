@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>#(title)</title>
+  <link href="/bootstrap-5.2.3-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div class="app-shell">
+    #adminNavigation(isDashboardActive, isDevicesActive, isTelemetryActive, isAlertsActive, csrfToken)
+
+    <main class="admin-page">
+      <section class="page-header" aria-label="Alerts overview">
+        <div>
+          <p class="eyebrow">Alerts</p>
+          <h1 class="page-title">System alerts</h1>
+        </div>
+        <aside class="status-panel" aria-label="Alert summary">
+          <div class="status-row">
+            <span class="status-label">Open alerts</span>
+            <span class="status-pill stable">#(alertCount)</span>
+          </div>
+          <div class="status-meta">Calculated from latest telemetry readings.</div>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Current state</h2>
+            <p class="panel-subtitle">Operational alerts derived from pH, EC, and water level thresholds.</p>
+          </div>
+        </div>
+        <div class="panel-body device-list">
+          #if(hasAlerts):
+            #for(alert in alerts):
+              <article class="entity-card">
+                <div class="entity-card-header">
+                  <div>
+                    <h3 class="entity-name">#(alert.message)</h3>
+                    <div class="entity-meta">#(alert.detail)</div>
+                  </div>
+                  <span class="entity-badge">#(alert.severity)</span>
+                </div>
+              </article>
+            #endfor
+          #else:
+            <article class="entity-card">
+              <div class="entity-card-header">
+                <div>
+                  <h3 class="entity-name">No active alerts</h3>
+                  <div class="entity-meta">Latest telemetry is inside configured operating ranges.</div>
+                </div>
+                <span class="entity-badge">Stable</span>
+              </div>
+            </article>
+          #endif
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
