@@ -223,9 +223,8 @@ runtime behavior depends on it. Migration logic belongs in dedicated migration f
 or migration types, not in route handlers, services, seed commands, or bootstrap
 shortcuts.
 
-The detailed rules live in:
-
-- `AgentCore/DebugSeedAndMigrationPolicy.md`
+The detailed migration and seed rules live in the backend sub-agent policy bundle
+outside this repository.
 
 ## Open Questions
 

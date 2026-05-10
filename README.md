@@ -81,11 +81,8 @@ Current admin routes are tracked in:
 ROUTE_COVERAGE_MATRIX.md
 ```
 
-Admin UI/UX guidance is tracked in:
-
-```text
-AgentCore/UIUXSystemPolicy.md
-```
+Admin UI/UX guidance lives in the backend sub-agent policy bundle outside this
+repository.
 
 ## Database
 
